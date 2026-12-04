@@ -6,6 +6,8 @@ I used **real LIGO Hanford (H1) noise** and injected **synthetic chirp-like sign
 
 The question wasn't just which model performs best. I wanted to see **how each method fails**, especially when the waveform no longer looks like what it expects.
 
+![Measured recovery fraction versus SNR](figures/detection_efficiency.svg)
+
 ## Results at a glance
 
 At nominal injected **SNR 8**:
