@@ -2,6 +2,8 @@
 
 *how quiet can a signal get before a detector gives up on it?*
 
+**Research and experiments:** November 2026 · **First public GitHub release:** December 2026
+
 I used **real LIGO Hanford (H1) noise** and injected **synthetic chirp-like signals** at different strengths. Then I compared a small matched-filter bank, logistic regression, random forest and a compact spectrogram CNN.
 
 The question wasn't just which model performs best. I wanted to see **how each method fails**, especially when the waveform no longer looks like what it expects.
