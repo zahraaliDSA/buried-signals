@@ -1,0 +1,18 @@
+{
+  "source":"GWOSC Hanford H1 real strain",
+  "data":"real noise with synthetic chirp-like injections",
+  "sampling_hz_raw":4096,
+  "sampling_hz_analysis":1024,
+  "window_seconds":2,
+  "training_windows":900,
+  "calibration_windows":320,
+  "heldout_windows":460,
+  "nominal_snr_values":[4,6,8,10,12,16],
+  "snr_8":{
+    "matched_filter":{"recovery":0.83913,"noise_window_false_positive_fraction":0.09565,"unfamiliar_recovery":0.59783},
+    "cnn":{"recovery":0.72609,"noise_window_false_positive_fraction":0.08478,"unfamiliar_recovery":0.43043},
+    "random_forest":{"recovery":0.51739,"noise_window_false_positive_fraction":0.05435},
+    "logistic_regression":{"recovery":0.30435,"noise_window_false_positive_fraction":0.07826}
+  },
+  "note":"model thresholds calibrated separately to a 5% noise exceedance target"
+}
