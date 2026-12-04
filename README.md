@@ -25,6 +25,12 @@ When I switched to **longer, unfamiliar chirps** at SNR 8, the matched filter dr
 
 Those false-alarm values are **fractions of noise-only two-second windows**, not astronomical false-alarm rates. The models' false-alarm rates differ, so these recovery numbers are **not a matched-FAR comparison**.
 
+![Unfamiliar-waveform recovery](figures/unfamiliar_waveforms.svg)
+
+## The notebook
+
+Open [the guided notebook](buried_signals_experiment.ipynb) or inspect [the full experiment script](scripts/buried_signals.py). Running the script generates the original higher-resolution diagnostic PNGs.
+
 ## Experiment
 
 1. Load public H1 strain sampled at 4096 Hz. Exclude bad-quality intervals and the known GW150914 event vicinity.
