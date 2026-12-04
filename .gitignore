@@ -1,0 +1,15 @@
+# raw datasets are downloaded separately
+data/raw/*
+!data/raw/.gitkeep
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+.pytest_cache/
+*.log
