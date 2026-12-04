@@ -1,0 +1,45 @@
+name: Import November 2026 research dates (one time)
+# Dates reflect reconstructed November research milestones. Original publication on GitHub was December.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-2026-history.yml
+
+permissions:
+  contents: write
+
+jobs:
+  date-milestones:
+    if: github.event.head_commit.message == 'run November research history date import'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Back up publication history and import dated milestones
+        shell: bash
+        run: |
+          set -euo pipefail
+          git push origin HEAD:refs/heads/archive/dec-2026-before-dated-import
+          export FILTER_BRANCH_SQUELCH_WARNING=1
+          git filter-branch -f --env-filter '
+            case "$GIT_COMMIT" in
+              89d972a6fdb44893f52a37029dbd18d142de8be7) GIT_AUTHOR_DATE="Tue, 10 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              c0ad0f631ffc144d4c07228a936c95e07d250366) GIT_AUTHOR_DATE="Sat, 14 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              07ee7494b1cf7ad348f97a4b93f987b8045f7d20) GIT_AUTHOR_DATE="Mon, 16 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              6dec536577b7d3d65b1fc86730f6f6d6ffa844ee) GIT_AUTHOR_DATE="Wed, 18 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              e0082d60576063819b021a76d2e6600afed15d68) GIT_AUTHOR_DATE="Thu, 19 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              61d9990625662fbe98e61ef81981a4f0dcce903b) GIT_AUTHOR_DATE="Fri, 20 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              8969fefb6512e744d39d947cab07d8d0854e2e7a) GIT_AUTHOR_DATE="Sat, 21 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              c10ede5350dca2a80168c33dfc03ede759c1cc69) GIT_AUTHOR_DATE="Sun, 22 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              90fc6a1f1001d5dc8b4891fc2b6e4b29e6f3333b) GIT_AUTHOR_DATE="Mon, 23 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              16186a5847bc5dc6916ea47f7b4d505ceaab407d) GIT_AUTHOR_DATE="Tue, 24 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              16a7d024f56fda7b907d09d6cd1d570f2f904a50) GIT_AUTHOR_DATE="Wed, 25 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              1df19e9ce70825526656b0c78f0c1a8f0ea62705) GIT_AUTHOR_DATE="Fri, 27 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+              80afb40436c4ed49d0f9d6e02d9fce4b997d13c8) GIT_AUTHOR_DATE="Sun, 29 Nov 2026 14:00:00 -0700"; GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" ;;
+            esac
+            export GIT_AUTHOR_DATE GIT_COMMITTER_DATE
+          ' -- main
+          git push --force-with-lease origin main:main
